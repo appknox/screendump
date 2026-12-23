@@ -47,7 +47,6 @@ static BOOL isBlackScreen;
     CGContextDrawImage(context , rect ,imageRef);
     CGColorSpaceRelease(colorspace);
     CGContextRelease(context);
-    CGImageRelease(imageRef);
     
     return imageBytes;
 }
@@ -83,7 +82,7 @@ static BOOL isBlackScreen;
 		
 		CGSize newS = CGSizeMake(image.size.width, image.size.height);
 		
-		image = [[self imageWithImage:image scaledToSize:newS] copy];
+		image = [self imageWithImage:image scaledToSize:newS];
 		
 		CGImageRef imageRef = image.CGImage;
 		
@@ -136,6 +135,7 @@ static void loadPrefs(CFNotificationCenterRef center, void* observer, CFStringRe
 	@autoreleasepool {
 		NSUserDefaults *defaults = [[NSUserDefaults alloc] initWithSuiteName:@"com.cosmosgenius.screendump"];
 		isEnabled = [[defaults objectForKey:@"CCSisEnabled"]?:@NO boolValue];
+		[defaults release];
 	}
 }
 
